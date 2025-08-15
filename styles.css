@@ -1,0 +1,349 @@
+*{
+    margin:0;
+    padding: 0;
+    box-sizing: border-box;
+    text-decoration: none;
+    border:none;
+    outline:none;
+    font-family: 'Times New Roman', Times, serif;
+    scroll-behavior: smooth;
+}
+
+body{
+    width:100%;
+    height: 100vh;
+    overflow-x:hidden;
+    background-color: #080D06;
+    color: white;
+}
+header{
+    margin-top: 30px;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width:100%;
+    padding: 1rem 10%;
+    background-color: transparent;
+    filter: drop-shadow(10px);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    z-index: 100;
+}
+
+.logo{
+    font-size: 2.5rem;
+    color:#C73E1D;
+    font-weight:800;
+    cursor:pointer;
+    transition: 0.5s ease;
+}
+
+.logo:hover{
+    transform:scale(1.1);
+    color: #FBE0A6;
+}
+
+nav a{
+    font-size:1.3rem;
+    color:white;
+    margin-left: 4rem;
+    font-weight: 500;
+    transition: 0.3 ease;
+    border-bottom: 0.3px solid transparent;
+}
+
+nav a:hover,
+nav a.action{
+    color: #62929E;
+}
+@media(max-width:995px){
+    nav{
+        position: absolute;
+        top:100%;
+        right: 0;
+        width: 40px;
+        border-left: 3px solid #C73E1D;
+        border-bottom:3px solid #C73E1D;
+        padding: 1rem solid;
+        background-color: #161616;
+        border-bottom-left-radius: 1.5rem;
+        border-top: 0.1rem solid rgba(0,0,0,1);
+    }
+
+    nav.active{
+        display: block;
+    }
+
+    nav a{
+        display: block;
+        font-size: 2rem;
+        margin:3rem;
+    }
+
+    nav a:hover,
+    nav a.active{
+        padding: 1rem;
+        border-radius: 0.5rem;
+        border-bottom: 0.5 rem solid #C73E1D;
+    }
+
+}
+
+section{
+    min-height: 100vh;
+    padding: 5rem 9% 5rem;
+}
+
+.home{
+    display:flex;
+    justify-content:center ;
+    align-items: center;
+    gap:8rem;
+    background-color: #1b1a1a;
+}
+.home .home-content h1{
+    font-size: 4rem;
+    font-weight: 400;
+    line-height: 1;
+    margin-bottom: 1.5rem;
+}
+
+span{
+    color: #C73E1D;
+}
+.home-content h3{
+    font-size: 2rem;
+    margin-bottom: 0.1rem;
+    font-weight: 300;
+}
+
+.home-img{
+    border-radius: 50%;
+}
+
+.home-img img{
+    position: relative;
+    width: 30w;
+    border-radius: 40%;
+    cursor: pointer;
+    transition: 0.5s linear;
+}
+
+.home-img img:hover{
+    font-size: 1.8rem;
+    font-weight: 500;
+}
+
+.social-icon a{
+    display: inline-flex;
+    justify-content:center;
+    align-items: center;
+    width: 2rem;
+    height: 2rem;
+    background-color: transparent;
+    font-size: 1rem;
+    margin: 1.5rem 1.5rem 3rem 0;
+    transition: 0.5s ease;
+    border-radius: 50%;
+    border: 0.1rem solid #C73E1D;
+    color: #C73E1D;
+}
+
+.social-icon a:hover{
+    color: #FBE0A6;
+    transform: scale(1.3) translate(-4px);
+    background-color: #C73E1D;
+    box-shadow: 0 0 15px #C73E1D;
+}
+
+.btn{
+    display: inline-block;
+    color: #C73E1D;
+    background-color: transparent;
+    padding: 1rem 1rem;
+    border-radius: 50px;
+    border:0.1rem solid #C73E1D;
+    font-weight: 600;
+    transition: 0.5 ease;
+}
+
+.btn:hover{
+    transform: scale(1.3) translate(5px);
+    background-color: #FBE0A6;
+    color: #C73E1D;
+    box-shadow: 0 0 15px #C73E1D;
+    border:solid #FBE0A6;
+}
+
+.typing-text{
+    font-size: 34px;
+    font-weight: 800;
+    min-width: 280px;
+}
+
+.text{
+    position: relative;
+}
+
+.text::before{
+    content: "Web Developer";
+    color: #C73E1D;
+    animation: word 20s infinite;  
+}
+.text::after{
+    content: "";
+    background-color: #080D06;
+    position: absolute;
+    width: calc(100%+8px);
+    height: 100%;
+    border-left: 3px solid #080D06;
+    right: -10px;
+    animation: cursor 0.9s infinite;
+}
+
+@keyframes cursor{
+    to{
+        border-left: 3px solid #C73E1D;
+        margin-left: 0px;
+        animation: types out;
+    }
+}
+@keyframes word{
+    0%,30%{
+        content:"Web Developer";
+    }
+    31%,60%{
+        content:"Software Developer";
+    }
+    61%,100%{
+        content: "App Developer";
+    }
+}
+
+
+.cardBox {
+    float: left;
+    font-size: 1.2em;
+    margin: 1% 0 0 1%;
+    perspective: 800px;
+    transition: all 0.3s ease 0s;
+    width: 30%;
+    margin-top: 30px;
+    margin-left: 25px;
+  }
+  .cardBox:hover .card {
+    transform: rotateY(180deg);
+  }
+  .card {
+    background: #222;
+    cursor: default;
+    height: 400px;
+    transform-style: preserve-3d;
+    transition: transform 0.4s ease 0s;
+    width: 100%;
+    -webkit-animation: giro 1s 1;
+    animation: giro 1s 1;
+  }
+  .card p {
+    margin-bottom: 1.8em;
+  }
+  .card .front,
+  .card .back {
+    backface-visibility: hidden;
+    box-sizing: border-box;
+    color: white;
+    display: block;
+    font-size: 1.2em;
+    height: 100%;
+    padding: 0.8em;
+    position: absolute;
+    text-align: center;
+    width: 100%;
+  }
+  .card .front img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover; 
+    border-radius: 8px; 
+  }
+  .card .front strong {
+    background: #fff;
+    border-radius: 100%;
+    color: #222;
+    font-size: 1.5em;
+    line-height: 30px;
+    padding: 0 7px 4px 6px;
+  }
+  .card .back {
+    transform: rotateY(180deg);
+  }
+  .card .back a {
+    padding: 0.3em 0.5em;
+    background: #333;
+    color: #fff;
+    text-decoration: none;
+    border-radius: 1px;
+    font-size: 0.9em;
+    transition: all 0.2s ease 0s;
+  }
+  .card .back a:hover {
+    background: #fff;
+    color: #333;
+    text-shadow: 0 0 1px #333;
+  }
+  .cardBox:nth-child(1) .card .back {
+    background: #FBE0A6;
+    color: #080D06;
+  }
+  .cardBox:nth-child(2) .card .back {
+    background: #C73E1D;
+  }
+  .cardBox:nth-child(3) .card .back {
+    background: #FBE0A6;
+    color: #080D06;
+  }
+  .cardBox:nth-child(2) .card {
+    -webkit-animation: giro 1.5s 1;
+    animation: giro 1.5s 1;
+  }
+  .cardBox:nth-child(3) .card {
+    -webkit-animation: giro 2s 1;
+    animation: giro 2s 1;
+  }
+
+  @-webkit-keyframes giro {
+    from {
+      transform: rotateY(180deg);
+    }
+    to {
+      transform: rotateY(0deg);
+    }
+  }
+  @keyframes giro {
+    from {
+      transform: rotateY(180deg);
+    }
+    to {
+      transform: rotateY(0deg);
+    }
+  }
+  @media screen and (max-width: 767px) {
+    .cardBox {
+      margin-left: 2.8%;
+      margin-top: 3%;
+      width: 46%;
+    }
+    .card {
+      height: 285px;
+    }
+   
+  }
+  @media screen and (max-width: 480px) {
+    .cardBox {
+      width: 94.5%;
+    }
+    .card {
+      height: 260px;
+    }
+  }
